@@ -1,0 +1,128 @@
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  .scene {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px 32px;
+    font-family: Georgia, serif;
+    min-height: 100vh;
+  }
+
+  .hint {
+    font-size: 14px;
+    color: var(--color-text-secondary);
+    font-family: var(--font-sans);
+    margin-bottom: 20px;
+    text-align: center;
+  }
+
+  .letter {
+    width: min(280px, 88vw);
+    background: #fffaf0;
+    border: 1px solid #e0c8a0;
+    border-radius: 6px;
+    padding: 18px;
+    font-size: 13px;
+    line-height: 1.8;
+    color: #555;
+    position: relative;
+    z-index: 1;
+    opacity: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.6s ease, opacity 0.5s ease, margin-bottom 0.5s ease;
+    margin-bottom: 0;
+  }
+
+  .letter.visible {
+    opacity: 1;
+    max-height: 500px;
+    margin-bottom: 12px;
+  }
+
+  .letter .title {
+    font-size: 15px;
+    font-weight: bold;
+    color: #c04070;
+    margin-bottom: 12px;
+    text-align: center;
+  }
+
+  .letter p {
+    margin: 0 0 10px;
+  }
+
+  .envelope {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .envelope svg {
+    display: block;
+  }
+
+  .flap {
+    transform-origin: 50% 0%;
+    transition: transform 0.5s ease;
+  }
+
+  .flap.open {
+    transform: scaleY(-1);
+  }
+</style>
+
+<div class="scene">
+  <div class="hint" id="hint">Toca el sobre para abrirlo 💌</div>
+
+  <div class="letter" id="letter">
+    <div class="title">💌 Para ti</div>
+    <p>Desde que llegaste a mi vida, cada día tiene un brillo distinto, como si el mundo se pintara con tus colores.</p>
+    <p>Eres mi calma en los momentos difíciles y mi alegría en los más simples. Contigo aprendí que el cariño se
+      celebra en cada gesto, en cada mirada, en cada palabra.</p>
+    <p>Hoy quiero recordarte que eres mi inspiración, mi certeza y mi razón de sonreír. Todo lo que soy, lo comparto
+      contigo. Porque te pertenezco</p>
+    <p style="text-align:right; color:#c04070; margin-top:10px;">— Con cariño, tu Kari ♥</p>
+  </div>
+
+
+  <div class="envelope" id="envelope" onclick="toggleEnvelope()">
+    <svg id="envSvg" viewBox="0 0 260 160" xmlns="http://www.w3.org/2000/svg" style="display:block;">
+      <rect x="0" y="0" width="260" height="160" rx="6" fill="#f9c0cb" stroke="#e07090" stroke-width="2" />
+      <polygon points="0,0 0,160 115,80" fill="#f5b0c5" />
+      <polygon points="260,0 260,160 145,80" fill="#f5b0c5" />
+      <polygon points="0,160 260,160 130,80" fill="#f0a0bb" />
+      <polygon class="flap" id="flap" points="0,0 260,0 130,90" fill="#f07095" stroke="#e07090" stroke-width="1" />
+    </svg>
+  </div>
+</div>
+
+<script>
+  let open = false;
+
+  function resizeEnvelope() {
+    const svg = document.getElementById('envSvg');
+    const vw = window.innerWidth;
+    const w = Math.min(280, vw * 0.82);
+    svg.style.width = w + 'px';
+    svg.style.height = (w * 160 / 260) + 'px';
+  }
+
+  resizeEnvelope();
+  window.addEventListener('resize', resizeEnvelope);
+
+  function toggleEnvelope() {
+    open = !open;
+    document.getElementById('flap').classList.toggle('open', open);
+    document.getElementById('letter').classList.toggle('visible', open);
+    document.getElementById('hint').textContent = open
+      ? 'Toca de nuevo para cerrar ✉️'
+      : 'Toca el sobre para abrirlo 💌';
+  }
+</script>
